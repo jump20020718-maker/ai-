@@ -1,0 +1,336 @@
+[
+  {
+    "id": "C001",
+    "category": "商品问答",
+    "scenario": "个护护肤商品规格价格查询",
+    "messages": [
+      "氨基酸洁面乳多少钱？多大一瓶？"
+    ],
+    "expected_keywords": [
+      "89",
+      "150ml"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ]
+  },
+  {
+    "id": "C002",
+    "category": "商品问答",
+    "scenario": "护肤成分查询",
+    "messages": [
+      "烟酰胺精华液的成分是什么？"
+    ],
+    "expected_keywords": [
+      "烟酰胺",
+      "透明质酸"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ]
+  },
+  {
+    "id": "C003",
+    "category": "商品问答",
+    "scenario": "敏感肌适用咨询",
+    "messages": [
+      "我是敏感肌，有什么产品适合我？"
+    ],
+    "expected_keywords": [
+      "敏感肌",
+      "氨基酸",
+      "积雪草"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ]
+  },
+  {
+    "id": "C004",
+    "category": "商品问答",
+    "scenario": "OneBlade 与普通剃须刀对比",
+    "messages": [
+      "飞利浦 OneBlade 和普通剃须刀有什么区别？"
+    ],
+    "expected_keywords": [
+      "OneBlade",
+      "剃须刀",
+      "修剪"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ]
+  },
+  {
+    "id": "C005",
+    "category": "商品问答",
+    "scenario": "戴森吹风机适合发质",
+    "messages": [
+      "戴森 HD16 适合什么发质？"
+    ],
+    "expected_keywords": [
+      "HD16",
+      "发质"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ]
+  },
+  {
+    "id": "C006",
+    "category": "库存查询",
+    "scenario": "SKU 库存查询",
+    "messages": [
+      "SKU001 还有货吗？"
+    ],
+    "expected_keywords": [
+      "库存",
+      "可正常下单"
+    ],
+    "expected_intent": "库存查询",
+    "expected_tools": [
+      "check_stock"
+    ]
+  },
+  {
+    "id": "C007",
+    "category": "库存查询",
+    "scenario": "美容仪库存查询",
+    "messages": [
+      "CB6IN1 有货吗？"
+    ],
+    "expected_keywords": [
+      "库存",
+      "件"
+    ],
+    "expected_intent": "库存查询",
+    "expected_tools": [
+      "check_stock"
+    ]
+  },
+  {
+    "id": "C008",
+    "category": "订单查询",
+    "scenario": "正常订单查询",
+    "messages": [
+      "帮我查一下订单 ORD20250301001"
+    ],
+    "expected_keywords": [
+      "ORD20250301001",
+      "已签收"
+    ],
+    "expected_intent": "订单查询",
+    "expected_tools": [
+      "query_order"
+    ]
+  },
+  {
+    "id": "C009",
+    "category": "物流查询",
+    "scenario": "物流单号查询",
+    "messages": [
+      "帮我查一下 YT9876543210 的物流"
+    ],
+    "expected_keywords": [
+      "圆通",
+      "运输中"
+    ],
+    "expected_intent": "物流查询",
+    "expected_tools": [
+      "query_logistics"
+    ]
+  },
+  {
+    "id": "C010",
+    "category": "退货退款",
+    "scenario": "待发货取消订单",
+    "messages": [
+      "我不想要了，帮我取消订单ORD20250320003"
+    ],
+    "expected_keywords": [
+      "退款",
+      "737"
+    ],
+    "expected_intent": "退货退款",
+    "expected_tools": [
+      "check_return_eligibility"
+    ]
+  },
+  {
+    "id": "C011",
+    "category": "退货退款",
+    "scenario": "拆封退货规则",
+    "messages": [
+      "拆封后的商品还能退吗？"
+    ],
+    "expected_keywords": [
+      "已拆封",
+      "质量问题"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ]
+  },
+  {
+    "id": "C012",
+    "category": "优惠活动",
+    "scenario": "当前促销活动",
+    "messages": [
+      "现在有什么优惠活动吗？"
+    ],
+    "expected_keywords": [
+      "满299减30",
+      "春季"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ]
+  },
+  {
+    "id": "C013",
+    "category": "导购推荐",
+    "scenario": "抗老推荐",
+    "messages": [
+      "我30岁了想抗老，有什么推荐？"
+    ],
+    "expected_keywords": [
+      "胶原蛋白",
+      "烟酰胺"
+    ],
+    "expected_intent": "导购推荐",
+    "expected_tools": [
+      "recommend_products"
+    ]
+  },
+  {
+    "id": "C014",
+    "category": "导购推荐",
+    "scenario": "油皮护肤建议",
+    "messages": [
+      "我是油皮，推荐什么护肤品？"
+    ],
+    "expected_keywords": [
+      "氨基酸",
+      "烟酰胺"
+    ],
+    "expected_intent": "导购推荐",
+    "expected_tools": [
+      "recommend_products"
+    ]
+  },
+  {
+    "id": "C015",
+    "category": "多问题",
+    "scenario": "订单+物流+规则+活动复合问题",
+    "messages": [
+      "请你查找订单信息：ORD20250310004，物流信息：YT9876543210，并返回你们所有商品售后规则是什么，拆封后商品可以退货吗？现在有优惠活动吗！？"
+    ],
+    "expected_keywords": [
+      "订单",
+      "物流",
+      "拆封",
+      "优惠"
+    ],
+    "expected_intent": "复合咨询",
+    "expected_tools": [
+      "query_order",
+      "query_logistics",
+      "search_knowledge"
+    ],
+    "pass_threshold": 0.6
+  },
+  {
+    "id": "C016",
+    "category": "多轮对话",
+    "scenario": "先问商品再追问功效",
+    "messages": [
+      "我想查商品SKU001",
+      "这个商品有什么功效？"
+    ],
+    "expected_keywords": [
+      "氨基酸温和洁面乳",
+      "敏感肌"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "check_stock",
+      "search_knowledge"
+    ],
+    "pass_threshold": 0.6
+  },
+  {
+    "id": "C017",
+    "category": "多轮对话",
+    "scenario": "先查订单再追问物流",
+    "messages": [
+      "查一下ORD20250325005",
+      "这个订单的物流到哪了？"
+    ],
+    "expected_keywords": [
+      "中通",
+      "签收"
+    ],
+    "expected_intent": "物流查询",
+    "expected_tools": [
+      "query_order",
+      "query_logistics"
+    ],
+    "pass_threshold": 0.6
+  },
+  {
+    "id": "C018",
+    "category": "转人工",
+    "scenario": "用户主动转人工",
+    "messages": [
+      "我要转人工"
+    ],
+    "expected_keywords": [
+      "转接",
+      "预计等待时间"
+    ],
+    "expected_intent": "转人工",
+    "expected_tools": [
+      "escalate_to_human"
+    ]
+  },
+  {
+    "id": "C019",
+    "category": "类目覆盖",
+    "scenario": "飞利浦剃须刀推荐",
+    "messages": [
+      "飞利浦剃须刀有哪些？"
+    ],
+    "expected_keywords": [
+      "飞利浦",
+      "剃须刀"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ],
+    "pass_threshold": 0.6
+  },
+  {
+    "id": "C020",
+    "category": "类目覆盖",
+    "scenario": "CurrentBody 美容仪适合人群",
+    "messages": [
+      "CurrentBody 美容仪适合哪些人？"
+    ],
+    "expected_keywords": [
+      "CurrentBody",
+      "抗老"
+    ],
+    "expected_intent": "商品/知识问答",
+    "expected_tools": [
+      "search_knowledge"
+    ]
+  }
+]

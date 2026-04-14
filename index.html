@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跨境进口家电 AI 客服中台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <script id="bootstrap-data" type="application/json">{{ bootstrap|tojson }}</script>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark"></span>
+        <div>
+          <p class="sidebar-eyebrow">Cross-Border Service Ops</p>
+          <h1>AI 客服中台</h1>
+          <p class="sidebar-copy">默认接入服务端免费模型路由，不在前端暴露 API Key。</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="overview" type="button">总览</button>
+        <button class="nav-item" data-view="conversation" type="button">客户会话</button>
+        <button class="nav-item" data-view="evidence" type="button">售后取证</button>
+        <button class="nav-item" data-view="handoff" type="button">人工接管</button>
+        <button class="nav-item" data-view="operations" type="button">运营控制台</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status" id="sidebarStatus"></div>
+        <button class="ghost-btn" id="resetSessionBtn" type="button">重置会话</button>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Latest PRD First</p>
+          <h2 id="pageTitle">总览</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn" id="refreshOverviewBtn" type="button">刷新后台</button>
+          <button class="dark-btn" id="toggleTraceBtn" type="button">查看决策记录</button>
+        </div>
+      </header>
+
+      <main class="views">
+        <section class="view active" data-view="overview">
+          <div class="overview-hero panel">
+            <div class="hero-copy">
+              <p class="mini-label">Operations Center</p>
+              <h3 id="overviewHeadlineTitle">客服运营总览</h3>
+              <p class="panel-copy" id="overviewHeadlineSubtitle"></p>
+            </div>
+            <div class="hero-status" id="providerHealth"></div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="overview-grid-shell">
+            <article class="panel span-two">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Service Pulse</p>
+                  <h3>接待与服务效率</h3>
+                </div>
+              </div>
+              <div class="matrix-grid">
+                <div>
+                  <h4 class="section-title">服务底座</h4>
+                  <div class="metric-matrix" id="serviceMatrix"></div>
+                </div>
+                <div>
+                  <h4 class="section-title">运营指标</h4>
+                  <div class="metric-matrix" id="opsMatrix"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">LLM Router</p>
+                  <h3>模型路由</h3>
+                </div>
+              </div>
+              <div class="route-list" id="routeBoard"></div>
+            </article>
+
+            <article class="panel span-two">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Recent Sessions</p>
+                  <h3>最近会话</h3>
+                </div>
+              </div>
+              <div class="session-table" id="recentSessionList"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Scene Mix</p>
+                  <h3>场景分布</h3>
+                </div>
+              </div>
+              <div class="mini-chart" id="sceneSeries"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Knowledge Readiness</p>
+                  <h3>知识就绪度</h3>
+                </div>
+              </div>
+              <div class="stack-list" id="docStatusList"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Manual Queue</p>
+                  <h3>人工接管队列</h3>
+                </div>
+              </div>
+              <div class="queue-list" id="queueList"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Hot Topics</p>
+                  <h3>评测重点主题</h3>
+                </div>
+              </div>
+              <div class="stack-list" id="topicList"></div>
+            </article>
+
+            <article class="panel span-two">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Quick Actions</p>
+                  <h3>高频测试问题</h3>
+                </div>
+              </div>
+              <div class="prompt-list" id="promptChips"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view="conversation">
+          <div class="conversation-layout">
+            <article class="panel chat-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Customer Conversation</p>
+                  <h3>客户会话</h3>
+                </div>
+                <span class="scene-pill" id="scenePill">等待提问</span>
+              </div>
+
+              <div class="chat-log" id="chatLog"></div>
+
+              <form class="composer" id="chatForm">
+                <textarea id="userInput" rows="1" placeholder="问我兼容、安装、保修、签收破损、价差、物流……"></textarea>
+                <div class="composer-row">
+                  <label class="file-trigger">
+                    <input type="file" id="chatFiles" multiple accept="image/*,video/*,.pdf,.doc,.docx">
+                    <span>上传图片 / 视频 / 文件</span>
+                  </label>
+                  <button class="dark-btn" id="sendBtn" type="submit">发送</button>
+                </div>
+                <div class="file-strip" id="chatFileStrip"></div>
+              </form>
+            </article>
+
+            <aside class="panel side-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Conversation Summary</p>
+                  <h3>本轮摘要</h3>
+                </div>
+                <span class="handoff-pill" id="handoffChip">未转人工</span>
+              </div>
+
+              <div class="summary-group">
+                <h4>已知事实</h4>
+                <div class="stack-list" id="factsList"></div>
+              </div>
+
+              <div class="summary-group">
+                <h4>待补信息</h4>
+                <div class="stack-list" id="missingList"></div>
+              </div>
+
+              <div class="summary-group">
+                <h4>建议动作</h4>
+                <div class="chip-list" id="actionsList"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view="evidence">
+          <div class="two-column">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Evidence Intake</p>
+                  <h3>售后取证页</h3>
+                </div>
+              </div>
+              <form id="evidenceForm" class="evidence-form">
+                <input type="hidden" name="session_id" id="sessionIdField">
+                <label><span>订单号</span><input type="text" name="order_id" placeholder="例如 ORD-240402"></label>
+                <label><span>签收时间</span><input type="text" name="signoff_time" placeholder="例如 2026-04-12 14:30"></label>
+                <label><span>购买地区</span><input type="text" name="purchase_region" placeholder="US / UK / EU"></label>
+                <label><span>使用地区</span><input type="text" name="usage_region" placeholder="US / JP / AE"></label>
+                <label><span>发票</span><select name="invoice"><option value="">请选择</option><option value="Y">有发票</option><option value="N">没有发票</option></select></label>
+                <label><span>序列号</span><input type="text" name="serial_number" placeholder="例如 SNDELO240402"></label>
+                <label><span>活动类型</span><input type="text" name="campaign_type" placeholder="春促 / 会员 / 日常价"></label>
+                <label class="wide"><span>上传证据</span><input type="file" id="evidenceFiles" name="files" multiple accept="image/*,video/*,.pdf,.doc,.docx"></label>
+                <button class="peach-btn wide" type="submit">上传并同步到当前会话</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Evidence State</p>
+                  <h3>当前证据状态</h3>
+                </div>
+              </div>
+              <div class="upload-state" id="uploadState"></div>
+              <div class="stack-list" id="evidenceList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view="handoff">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="mini-label">Handoff Queue</p>
+                <h3>人工接管队列</h3>
+              </div>
+            </div>
+            <div class="queue-list" id="handoffQueuePage"></div>
+          </article>
+        </section>
+
+        <section class="view" data-view="operations">
+          <div class="two-column operations-layout">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Provider Health</p>
+                  <h3>模型与供应商状态</h3>
+                </div>
+              </div>
+              <div class="route-list" id="operationsProviderHealth"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Route Matrix</p>
+                  <h3>场景路由矩阵</h3>
+                </div>
+              </div>
+              <div class="route-list" id="operationsRouteBoard"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Doc Gap</p>
+                  <h3>真实文档替换状态</h3>
+                </div>
+              </div>
+              <div class="stack-list" id="operationsDocStatus"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Trace Policy</p>
+                  <h3>隐藏式 trace 说明</h3>
+                </div>
+              </div>
+              <p class="panel-copy">trace 面板默认隐藏，只展示意图识别、槽位、RAG 命中、工具调用和模型路由，不暴露私有 chain-of-thought。</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <aside class="trace-drawer" id="traceDrawer" aria-hidden="true">
+    <div class="trace-head">
+      <div>
+        <p class="mini-label">Trace</p>
+        <h3>意图识别与检索记录</h3>
+      </div>
+      <button class="ghost-btn" id="closeTraceBtn" type="button">关闭</button>
+    </div>
+    <div class="trace-content">
+      <section class="trace-section">
+        <h4>Planner</h4>
+        <pre id="tracePlanner"></pre>
+      </section>
+      <section class="trace-section">
+        <h4>Slots</h4>
+        <pre id="traceSlots"></pre>
+      </section>
+      <section class="trace-section">
+        <h4>Citations</h4>
+        <pre id="traceCitations"></pre>
+      </section>
+      <section class="trace-section">
+        <h4>Tool Calls</h4>
+        <pre id="traceTools"></pre>
+      </section>
+      <section class="trace-section">
+        <h4>Model Route</h4>
+        <pre id="traceRoute"></pre>
+      </section>
+      <section class="trace-section">
+        <h4>Decision Summary</h4>
+        <pre id="traceSummary"></pre>
+      </section>
+    </div>
+  </aside>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
